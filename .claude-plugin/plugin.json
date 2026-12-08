@@ -1,0 +1,11 @@
+{
+  "name": "ai-agents-setup",
+  "description": "Sets up a Mac or Windows employee laptop with Codex, Cursor, popular MCP servers and starter Claude Code skills, then lists the browser sign-ins to finish.",
+  "version": "1.1.0",
+  "author": {
+    "name": "TraceForce"
+  },
+  "homepage": "https://github.com/traceforce/traceforce-agent-setup",
+  "repository": "https://github.com/traceforce/traceforce-agent-setup",
+  "license": "Apache-2.0"
+}

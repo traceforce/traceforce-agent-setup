@@ -1,0 +1,14 @@
+{
+  "name": "traceforce-agent-setup",
+  "description": "TraceForce setup for employee laptops.",
+  "owner": {
+    "name": "TraceForce"
+  },
+  "plugins": [
+    {
+      "name": "ai-agents-setup",
+      "source": ".",
+      "description": "Sets up an employee laptop with AI coding agents, MCP servers and Claude Code skills so they show up in TraceForce."
+    }
+  ]
+}

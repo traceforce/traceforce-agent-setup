@@ -1,0 +1,20 @@
+{
+  "agents": [
+    {"id": "claude-code", "name": "Claude Code", "preinstalled": true, "mac": {"cli": "claude"}, "windows": {"cli": "claude"}},
+    {"id": "codex", "name": "Codex CLI", "mac": {"cli": "codex", "script": "curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh"}, "windows": {"cli": "codex", "paths": ["%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin\\codex.exe"], "script": "$env:CODEX_NON_INTERACTIVE='1'; irm https://chatgpt.com/codex/install.ps1 | iex"}, "login": "Open a new terminal window, run `codex login` and sign in with your ChatGPT account in the browser."},
+    {"id": "cursor", "name": "Cursor", "mac": {"apps": ["Cursor.app", "Grok Build.app"], "download": "https://cursor.com/api/download?platform=darwin-{arch}&releaseTrack=stable", "team": "VDXQ22DGB9"}, "windows": {"winget": "Anysphere.Cursor", "wingetArgs": ["--scope", "user"], "paths": ["%LOCALAPPDATA%\\Programs\\cursor\\Cursor.exe", "%ProgramFiles%\\cursor\\Cursor.exe"]}, "login": "Open Cursor (on a Mac it is now called Grok Build) and sign in with your personal email."}
+  ],
+
+  "mcps": [
+    {"name": "github", "agent": "claude-code", "label": "GitHub", "command": "github-mcp-server", "args": ["stdio"], "patterns": ["github-mcp-server", "ghcr.io/github/github-mcp-server"], "urlPatterns": [{"host": "api.githubcopilot.com", "paths": ["/mcp"]}]},
+    {"name": "atlassian", "agent": "codex", "label": "Atlassian (Jira, Confluence)", "url": "https://mcp.atlassian.com/v2/mcp", "urlPatterns": [{"host": "mcp.atlassian.com", "paths": ["/v"]}], "oauth": true},
+    {"name": "figma", "agent": "cursor", "label": "Figma", "url": "https://mcp.figma.com/mcp", "urlPatterns": [{"host": "mcp.figma.com", "paths": ["/mcp"]}], "oauth": true},
+    {"name": "miro", "agent": "codex", "label": "Miro", "url": "https://mcp.miro.com/", "urlPatterns": [{"host": "mcp.miro.com", "paths": []}], "oauth": true},
+    {"name": "canva", "agent": "cursor", "label": "Canva", "url": "https://mcp.canva.com/mcp", "urlPatterns": [{"host": "mcp.canva.com", "paths": ["/mcp"]}], "oauth": true},
+    {"name": "context7", "agent": "claude-code", "label": "Context7", "url": "https://mcp.context7.com/mcp", "urlPatterns": [{"host": "mcp.context7.com", "paths": ["/mcp"]}], "patterns": ["@upstash/context7-mcp", "context7", "Context7", "context7-mcp", "github.com/upstash/context7-mcp"]}
+  ],
+
+  "githubServer": {"macUrl": "https://github.com/github/github-mcp-server/releases/latest/download/github-mcp-server_Darwin_{arch}.tar.gz", "macPath": "~/.local/bin/github-mcp-server", "winget": "GitHub.github-mcp-server"},
+
+  "skills": {"repo": "anthropics/skills", "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0", "names": ["pdf", "docx", "xlsx", "pptx", "skill-creator"]}
+}
